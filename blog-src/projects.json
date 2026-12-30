@@ -1,0 +1,29 @@
+{
+  "_说明": "每个 GitHub 项目怎么接「关于作者」。inject=注入片段（页面里 YY-ABOUT 标记之间原地替换）；blogfile=项目自带弹层，只刷新博客文件；skip=不动。",
+  "blog_file": "blog-offline.html",
+  "targets": [
+    {
+      "repo": "YangYuT1127/lan-collab",
+      "mode": "blogfile",
+      "blog_path": "web/blog.html",
+      "note": "协作台自带弹层实现（顶栏按钮 + iframe），只换博客文件"
+    },
+    {
+      "repo": "YangYuT1127/media-compressor",
+      "mode": "inject",
+      "pages": ["app/static/index.html"],
+      "blog_dir": "app/static"
+    },
+    {
+      "repo": "YangYuT1127/exam-system",
+      "mode": "inject",
+      "pages": ["index.html", "learning.html", "random.html", "exam.html", "manage.html"],
+      "blog_dir": "."
+    },
+    {
+      "repo": "YangYuT1127/weather-push",
+      "mode": "skip",
+      "note": "纯 Actions 脚本，没有网页界面"
+    }
+  ]
+}

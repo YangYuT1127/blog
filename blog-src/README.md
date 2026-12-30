@@ -1,4 +1,4 @@
-# blog-src · 博客的唯一数据源
+# blog-src · 博客与各项目「关于作者」的唯一数据源
 
 一个文件管所有地方：改 `works.json`（作品、壁纸、站内 README），一条命令同步到 GitHub Pages、lan-collab 里的「关于作者」、以及其它作品要挂的片段。
 
@@ -61,12 +61,35 @@ var ARTS=[/*WORKS:ARTS*/];   壁纸数组
 <!-- WORKS:PANES -->   站内 README 面板
 ```
 
-## 在别的作品里挂「关于作者」
+## 一句话同步到所有项目
 
-1. 把 `dist/blog-offline.html` 拷到那个作品的页面同目录；
-2. 把 `dist/关于作者-片段.html` 整段贴到该页 `</body>` 之前，按钮放在你想放的位置。
+````bash
+bash blog-src/sync.sh --push      # 博客 + 每个项目的「关于作者」，一次搞定
+````
 
-点按钮就在当前页面弹出整站博客，Esc / 点暗底 / 右上角 × 关闭，全程零网络请求。lan-collab 里已经是这套（iframe 指向 `/static/blog.html`）。
+它先跑 `build.py`（生成整站），再跑 `sync_projects.py`（把「关于作者」逐个塞进各项目并推送）。哪个项目要接、接在哪一页，写在 `projects.json`：
+
+```json
+{"repo": "YangYuT1127/media-compressor", "mode": "inject",
+ "pages": ["app/static/index.html"], "blog_dir": "app/static"}
+```
+
+| mode | 做什么 |
+| --- | --- |
+| `inject` | 把 `snippet.html` 注入 `pages` 里每页的 `</body>` 前，并把 `blog-offline.html` 放进 `blog_dir`；页面里用 `<!-- YY-ABOUT:START -->…<!-- YY-ABOUT:END -->` 包住，**重跑只在这段里原地替换**，不碰你其它代码 |
+| `blogfile` | 项目自带弹层（如 lan-collab 顶栏按钮 + iframe），只刷新它的博客文件 |
+| `skip` | 完全不动（如 weather-push 没有网页） |
+
+要点：
+
+- **幂等**：内容没变就不提交，重复跑到天荒地老也不会堆空提交。
+- **加新项目**：`projects.json` 加一条 → 跑一次 `sync.sh --push`，会自动 clone 到 `~/.cache/proj-repos/` 再改再推。
+- **撤回**：`python3 sync_projects.py --only=仓库名 --remove --push` 能把注入的段和博客文件整体摘干净（实测移除→重新注入与原文件逐字节一致）。
+- 只有 `snippet.html` 是注入源，它和 `dist/关于作者-片段.html` 内容一致，**改样式只改 `snippet.html`**。
+- 注入的按钮用的是 `color: inherit` + `1px currentColor` 描边，深色 / 浅色页面都不突兀；弹层是深色磨砂，统一观感。
+- 已接：`lan-collab`（自带弹层）、`media-compressor`（压缩工厂 Web UI 底部）、`exam-system`（5 个页面底部）；`weather-push` 无网页跳过。
+
+> 注：`exam-system` 是二改自 @钟子序 的开源项目（页脚有原作者署名），给它加个人「关于作者」入口可能会让人误以为是原作者页。若不想要，跑 `python3 sync_projects.py --only=exam-system --remove --push` 即可摘掉。
 
 ## 图片压缩参数（离线版）
 

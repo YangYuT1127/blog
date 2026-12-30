@@ -139,88 +139,6 @@ def build_offline(tpl, cfg):
 
 
 # ---------------------------------------------------------------- 片段
-SNIPPET = """<!-- ===== 关于作者：站内弹出个人博客（离线可用） =====
-     用法：① 把 blog-offline.html 放到本页同目录；
-           ② 把这一整段（含 style / 按钮 / script）拷到 </body> 之前；
-           ③ 想挂在哪里就把 <button> 放到哪里。 -->
-<style>
-.yyb-entry{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:inherit;
-  font:13px/1.4 inherit;cursor:pointer;letter-spacing:.04em;
-  transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .35s,background .35s}
-.yyb-entry:hover,.yyb-entry:focus-visible{transform:translateY(-2px);background:rgba(255,255,255,.18);
-  border-color:rgba(240,194,100,.6);outline:none}
-.yyb-entry .yyb-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
-.yyb-entry .yyb-arrow{width:11px;height:11px;flex:none}
-
-.yyb-ov{position:fixed;inset:0;z-index:99998;display:none;opacity:0;transition:opacity .35s ease}
-.yyb-ov.on{display:block;opacity:1}
-.yyb-ov .yyb-veil{position:absolute;inset:0;background:rgba(4,7,18,.8);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.yyb-ov .yyb-stage{position:absolute;inset:46px 18px 18px;border-radius:16px;overflow:hidden;
-  border:1px solid rgba(198,214,244,.2);background:#070C1C;
-  box-shadow:0 50px 120px -50px rgba(0,0,0,.95);
-  transform:scale(.985);transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.yyb-ov.on .yyb-stage{transform:scale(1)}
-.yyb-ov iframe{display:block;width:100%;height:100%;border:0;background:#070C1C}
-.yyb-ov .yyb-x{position:fixed;top:8px;right:22px;z-index:3;width:30px;height:30px;border-radius:50%;
-  border:1px solid rgba(243,238,224,.24);background:rgba(8,13,26,.72);color:rgba(243,238,224,.85);
-  font:16px/1 -apple-system,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.yyb-ov .yyb-x:hover{color:#F0C264;border-color:rgba(240,194,100,.55)}
-@media (max-width:600px){
-  .yyb-ov .yyb-stage{inset:42px 6px 6px;border-radius:12px}
-  .yyb-ov .yyb-x{top:7px;right:10px;width:28px;height:28px}
-}
-@media (prefers-reduced-motion:reduce){.yyb-ov,.yyb-ov .yyb-stage,.yyb-entry{transition:none!important}}
-</style>
-
-<button class="yyb-entry" data-yy-blog-open type="button">
-  <span class="yyb-dot"></span>关于作者
-  <svg class="yyb-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9L9 3M9 3H4.4M9 3v4.6"/></svg>
-</button>
-
-<script>
-(function(){
-  if(window.__yyBlog) return; window.__yyBlog = 1;
-  var ov = null, lastFocus = null, f = null;
-  function build(){
-    ov = document.createElement('div');
-    ov.className = 'yyb-ov';
-    ov.innerHTML = '<div class="yyb-veil"></div>' +
-      '<div class="yyb-stage"><iframe title="YangYu&rsquo;s Blog" scrolling="yes"></iframe></div>' +
-      '<button class="yyb-x" type="button" aria-label="关闭">×</button>';
-    document.body.appendChild(ov);
-    f = ov.querySelector('iframe');
-    f.setAttribute('src', './blog-offline.html');
-    ov.querySelector('.yyb-x').addEventListener('click', close);
-    ov.querySelector('.yyb-veil').addEventListener('click', close);
-  }
-  function open(){
-    if(!ov) build();
-    lastFocus = document.activeElement;
-    ov.classList.add('on');
-    document.documentElement.style.overflow = 'hidden';
-    try{ ov.querySelector('.yyb-x').focus(); }catch(e){}
-  }
-  function close(){
-    if(!ov) return;
-    ov.classList.remove('on');
-    document.documentElement.style.overflow = '';
-    try{ if(lastFocus && lastFocus.focus) lastFocus.focus(); }catch(e){}
-  }
-  document.addEventListener('click', function(e){
-    var t = e.target.closest ? e.target.closest('[data-yy-blog-open]') : null;
-    if(t){ e.preventDefault(); open(); }
-  });
-  document.addEventListener('keydown', function(e){
-    if((e.key === 'Escape' || e.keyCode === 27) && ov && ov.classList.contains('on')) close();
-  });
-})();
-</script>
-"""
-
-
 # ---------------------------------------------------------------- 发布
 def git_push(repo, files, message, remove=()):
     if not repo.exists() or not (repo / '.git').exists():
@@ -259,6 +177,7 @@ def main():
     cfg = json.loads((HERE / 'works.json').read_text())
     tpl = (HERE / 'template.html').read_text()
     works, arts = cfg['works'], cfg['arts']
+    blog_name = 'blog-offline.html'
 
     DIST.mkdir(exist_ok=True)
 
@@ -278,8 +197,9 @@ def main():
                             cfg)
     (DIST / 'blog-offline.html').write_text(offline)
 
-    # 片段
-    (DIST / '关于作者-片段.html').write_text(SNIPPET)
+    # 片段（与 sync_projects.py 注入用的是同一份 snippet.html）
+    snippet = (HERE / 'snippet.html').read_text().replace('__BLOG_SRC__', './' + blog_name)
+    (DIST / '关于作者-片段.html').write_text(snippet)
 
     print('作品数 %d ｜ 壁纸 %d 张' % (len(works), len(arts)))
     for n in ('index.html', 'blog-offline.html', '关于作者-片段.html'):

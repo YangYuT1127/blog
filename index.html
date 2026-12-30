@@ -842,7 +842,7 @@
         <div class="stage rv" id="stage">
           <div class="camera">
           <div class="ring" id="ring">
-            <article class="wcard" data-i="0" tabindex="0" role="button" aria-label="media-compressor 项目说明">
+                        <article class="wcard" data-i="0" tabindex="0" role="button" aria-label="media-compressor 项目说明">
               <span class="nm">media-compressor</span>
               <span class="yr">Python · FFmpeg · Pillow</span>
               <span class="ds">离线压缩工厂：图片、视频、音频批量压缩，纯标准库起本地 Web UI，零依赖、零联网。</span>
@@ -907,6 +907,29 @@
       </div>
       <div class="rd-pane">
 
+        <div class="rd-body" data-rd="0" on>
+          <p>离线运行的图片、视频、音频压缩工具。后端是 Python 3 标准库写的 HTTP 服务，前端是原生 HTML/CSS/JS 单页界面，双击就能用，不用联网、也不用装数据库。</p>
+          <h4>能压什么</h4>
+          <ul>
+            <li>图片：JPEG / PNG / WebP / BMP / TIFF / GIF，基于 Pillow 做质量与尺寸双向控制</li>
+            <li>视频：MP4 / MKV / MOV / AVI / FLV / TS，基于 FFmpeg，支持 H.264 / H.265 与 CRF、分辨率、码率调节</li>
+            <li>音频：MP3 / WAV / FLAC / AAC 等常用格式</li>
+            <li>本地 Web UI：启动后浏览器访问 <code>127.0.0.1</code>，可视化拖拽、批量队列、实时进度</li>
+          </ul>
+          <h4>怎么装起来</h4>
+          <ul>
+            <li>银河麒麟 V10（飞腾 / ARM64）直接装 deb，桌面出现「压缩工厂」图标；也兼容 UOS 与 Debian / Ubuntu ARM64</li>
+            <li>不想打包就 <code>python3 app/server.py</code>，浏览器打开终端提示的地址即可</li>
+            <li>内置 ARM64 版 FFmpeg，架构不匹配时自动回退到系统 <code>ffmpeg</code></li>
+          </ul>
+          <h4>设计上的取舍</h4>
+          <ul>
+            <li>零依赖：Pillow 随仓库内置（py37 / py311 两套），全程不发一条 pip 命令</li>
+            <li>资源友好：自动预留 2 个 CPU 核心给系统，编码时不卡整机</li>
+            <li>配置持久化：输出目录等设置存在 <code>~/.media-compressor/config.json</code>，压缩结果默认落在「压缩结果」目录</li>
+          </ul>
+        </div>
+
         <div class="rd-body" data-rd="1">
           <p>完全离线的刷题与模拟考试系统，纯前端实现，数据存在浏览器本地，双击 index.html 就能跑，不需要服务器。</p>
           <h4>多模式学习</h4>
@@ -935,28 +958,6 @@
           </ul>
         </div>
 
-        <div class="rd-body" data-rd="0" on>
-          <p>离线运行的图片、视频、音频压缩工具。后端是 Python 3 标准库写的 HTTP 服务，前端是原生 HTML/CSS/JS 单页界面，双击就能用，不用联网、也不用装数据库。</p>
-          <h4>能压什么</h4>
-          <ul>
-            <li>图片：JPEG / PNG / WebP / BMP / TIFF / GIF，基于 Pillow 做质量与尺寸双向控制</li>
-            <li>视频：MP4 / MKV / MOV / AVI / FLV / TS，基于 FFmpeg，支持 H.264 / H.265 与 CRF、分辨率、码率调节</li>
-            <li>音频：MP3 / WAV / FLAC / AAC 等常用格式</li>
-            <li>本地 Web UI：启动后浏览器访问 <code>127.0.0.1</code>，可视化拖拽、批量队列、实时进度</li>
-          </ul>
-          <h4>怎么装起来</h4>
-          <ul>
-            <li>银河麒麟 V10（飞腾 / ARM64）直接装 deb，桌面出现「压缩工厂」图标；也兼容 UOS 与 Debian / Ubuntu ARM64</li>
-            <li>不想打包就 <code>python3 app/server.py</code>，浏览器打开终端提示的地址即可</li>
-            <li>内置 ARM64 版 FFmpeg，架构不匹配时自动回退到系统 <code>ffmpeg</code></li>
-          </ul>
-          <h4>设计上的取舍</h4>
-          <ul>
-            <li>零依赖：Pillow 随仓库内置（py37 / py311 两套），全程不发一条 pip 命令</li>
-            <li>资源友好：自动预留 2 个 CPU 核心给系统，编码时不卡整机</li>
-            <li>配置持久化：输出目录等设置存在 <code>~/.media-compressor/config.json</code>，压缩结果默认落在「压缩结果」目录</li>
-          </ul>
-        </div>
         <div class="rd-body" data-rd="2">
           <p>一个跑在 GitHub Actions 上的小脚本：每天早上七点抓一次实时天气，通过微信模板消息推给自己，不用买服务器。</p>
           <h4>功能</h4>
@@ -972,7 +973,6 @@
             <li>GitHub Actions 定时触发，全程无服务器，改一次配置就长期有效</li>
           </ul>
         </div>
-
 
         <div class="rd-body" data-rd="3">
           <p>面向无互联网局域网、可在银河麒麟 V10（ARM64 / LoongArch64 / x86）上跑的内网协同办公工具：一台机器起服务，同网段其他电脑用浏览器访问就能多人同时编辑表格与文档，数据全部留在本机 SQLite。</p>
@@ -1272,16 +1272,8 @@
     }
   }
   /* 五张素描壁纸（平台托管，稳定不过期） */
-  var ARTS=[
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UflvbOwM0oPTqux8Jgvc6ko0nlb',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D46Tb8AT9oVYnHxSjKxcXgW0nue',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T0vdbUQvBoKaxtxReASc8VD7nqd',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JylTbjKXtoroPMxqMAscYLwpnrg',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WcWSbVe4voCl6JxComIcuk5JnWg',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G9GobzfVaoP8QGxvX9ecbbF5n4g',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XUQBbHb1GoRg8hxExiycsnshnYb',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JpOYbl7nJonHmIx2a9gcCDBMnUd'
-  ];
+  var ARTS=['https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UflvbOwM0oPTqux8Jgvc6ko0nlb','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D46Tb8AT9oVYnHxSjKxcXgW0nue','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T0vdbUQvBoKaxtxReASc8VD7nqd','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JylTbjKXtoroPMxqMAscYLwpnrg','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WcWSbVe4voCl6JxComIcuk5JnWg','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G9GobzfVaoP8QGxvX9ecbbF5n4g','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XUQBbHb1GoRg8hxExiycsnshnYb','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JpOYbl7nJonHmIx2a9gcCDBMnUd'];
+
   var SEGN=narrow?6:8;
   var RSEGN=SEGN;  /* 倒影与卡面同切片、同弧、同宽：轮廓完全贴合，不会出现方框感 */
   var PHI=narrow?50:38;             /* 统一曲率：每张卡（含背面）弯折的总弧度，两端都朝环心收 */

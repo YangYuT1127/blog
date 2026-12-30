@@ -1,0 +1,107 @@
+{
+  "_说明": "这是博客的唯一数据源。加/改作品、换壁纸、改站内 README，只改这个文件，然后跑一次 python3 build.py --push。",
+  "media": {
+    "avatar": { "file": "media/avatar.png", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WtXybsZ3Xo5VhJxbn4SchtT9nlh" },
+    "starry": { "file": "media/starry.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HdZ3b43uNopIgZxORqicr8cpnIc" },
+    "qr":     { "file": "media/qr.png",     "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KHTRbwVjwolyFVxuweKczXV9n6f" }
+  },
+  "arts": [
+    { "file": "media/art1.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UflvbOwM0oPTqux8Jgvc6ko0nlb" },
+    { "file": "media/art2.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D46Tb8AT9oVYnHxSjKxcXgW0nue" },
+    { "file": "media/art3.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T0vdbUQvBoKaxtxReASc8VD7nqd" },
+    { "file": "media/art4.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JylTbjKXtoroPMxqMAscYLwpnrg" },
+    { "file": "media/art5.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WcWSbVe4voCl6JxComIcuk5JnWg" },
+    { "file": "media/art6.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G9GobzfVaoP8QGxvX9ecbbF5n4g" },
+    { "file": "media/art7.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XUQBbHb1GoRg8hxExiycsnshnYb" },
+    { "file": "media/art8.jpg", "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JpOYbl7nJonHmIx2a9gcCDBMnUd" }
+  ],
+  "works": [
+    {
+      "name": "media-compressor",
+      "tech": "Python · FFmpeg · Pillow",
+      "desc": "离线压缩工厂：图片、视频、音频批量压缩，纯标准库起本地 Web UI，零依赖、零联网。",
+      "readme": [
+        "离线运行的图片、视频、音频压缩工具。后端是 Python 3 标准库写的 HTTP 服务，前端是原生 HTML/CSS/JS 单页界面，双击就能用，不用联网、也不用装数据库。",
+        "## 能压什么",
+        "- 图片：JPEG / PNG / WebP / BMP / TIFF / GIF，基于 Pillow 做质量与尺寸双向控制",
+        "- 视频：MP4 / MKV / MOV / AVI / FLV / TS，基于 FFmpeg，支持 H.264 / H.265 与 CRF、分辨率、码率调节",
+        "- 音频：MP3 / WAV / FLAC / AAC 等常用格式",
+        "- 本地 Web UI：启动后浏览器访问 `127.0.0.1`，可视化拖拽、批量队列、实时进度",
+        "## 怎么装起来",
+        "- 银河麒麟 V10（飞腾 / ARM64）直接装 deb，桌面出现「压缩工厂」图标；也兼容 UOS 与 Debian / Ubuntu ARM64",
+        "- 不想打包就 `python3 app/server.py`，浏览器打开终端提示的地址即可",
+        "- 内置 ARM64 版 FFmpeg，架构不匹配时自动回退到系统 `ffmpeg`",
+        "## 设计上的取舍",
+        "- 零依赖：Pillow 随仓库内置（py37 / py311 两套），全程不发一条 pip 命令",
+        "- 资源友好：自动预留 2 个 CPU 核心给系统，编码时不卡整机",
+        "- 配置持久化：输出目录等设置存在 `~/.media-compressor/config.json`，压缩结果默认落在「压缩结果」目录"
+      ]
+    },
+    {
+      "name": "exam-system",
+      "tech": "原生 JS · Tailwind · SheetJS",
+      "desc": "完全离线的刷题与模拟考试系统：多题库导入、错题复习、按题型组卷，纯前端跑在浏览器里。",
+      "readme": [
+        "完全离线的刷题与模拟考试系统，纯前端实现，数据存在浏览器本地，双击 index.html 就能跑，不需要服务器。",
+        "## 多模式学习",
+        "- 顺序刷题：按题库顺序练习，支持查看 / 隐藏答案、标记题目",
+        "- 随机刷题：随机抽取题目，避免总在熟悉的题型上打转",
+        "- 背题模式：自动显示答案与解析，可在刷题 / 背题之间随时切换",
+        "- 错题复习：自动记录错题，方便回头再看",
+        "## 模拟考试",
+        "- 按题型（单选 / 多选 / 判断）分别设置题量与每题分值，可自定义考试时长",
+        "- 左侧导航跳题并支持题型筛选，实时显示未作答 / 已作答 / 已标记",
+        "- 交卷自动计算得分、正确率（正确题 / 总题）并列出逐题结果",
+        "## 题库与试卷",
+        "- 支持 Excel（.xlsx / .xls）与 JSON 导入，多题库并行互不干扰，可导出 JSON 备份",
+        "- 按题库随机抽题生成 Word 试卷：双栏排版、页码、参考答案页，配置可存为方案一键复用",
+        "## 技术与体验",
+        "- 原生 HTML / CSS / JavaScript，配 Tailwind CSS 与 Font Awesome",
+        "- SheetJS 解析 Excel，LocalStorage / SessionStorage 保存题库与答题进度",
+        "- 键盘 `←` `→` 切题，响应式适配手机与桌面"
+      ]
+    },
+    {
+      "name": "weather-push",
+      "tech": "Python · Actions · 微信推送",
+      "desc": "跑在 GitHub Actions 上的天气推送：每天七点抓一次实时天气，通过微信模板消息发给自己。",
+      "readme": [
+        "一个跑在 GitHub Actions 上的小脚本：每天早上七点抓一次实时天气，通过微信模板消息推给自己，不用买服务器。",
+        "## 功能",
+        "- 每日 07:00 自动推送天气信息，数据取自官方实时接口",
+        "- 推送时间可自定义（改 cron 表达式即可）",
+        "- 同一条消息里可以带上纪念日、生日已经过去的天数",
+        "## 怎么跑起来",
+        "- Fork 仓库，在 Actions secrets 里配置微信测试号的 appId、appsecret、userId、templateId",
+        "- `config.json` 里填城市代码、love_date、birthday，与主程序放在同一路径",
+        "- GitHub Actions 定时触发，全程无服务器，改一次配置就长期有效"
+      ]
+    },
+    {
+      "name": "lan-collab",
+      "tech": "Python · SQLite · 原生前端",
+      "desc": "零依赖内网协同办公：在线表格、文档与任务，标准库起服务，麒麟 V10 无网环境可用。",
+      "readme": [
+        "面向无互联网局域网、可在银河麒麟 V10（ARM64 / LoongArch64 / x86）上跑的内网协同办公工具：一台机器起服务，同网段其他电脑用浏览器访问就能多人同时编辑表格与文档，数据全部留在本机 SQLite。",
+        "## 协同编辑",
+        "- 多人同开一份文档，浏览器定时轮询自动同步；版本号冲突时提示并拉取最新内容",
+        "- 在线成员列表按主机 IP 标识，每 10 秒心跳；操作按 IP 留痕，历史版本可追溯、对比、一键恢复",
+        "## 在线表格（类 Excel）",
+        "- 网格编辑、插入删除行列、列头拖拽调宽并随文档保存，撤销 / 重做",
+        "- 导入导出 `.xlsx` / `.csv`；方向键移动、Enter 编辑、`Ctrl+C/X/V/Z/Y` 一整套表格快捷键",
+        "- 可直接粘贴从 WPS / Excel 复制的多行多列，自动扩展行列",
+        "## 在线文档（类 Word）",
+        "- 段落编辑，标题 / 正文 / 列表，加粗斜体，导入导出 `.docx`",
+        "- 正文用仿宋国标体排版，字体全走系统，不内嵌字体文件",
+        "## 协同任务",
+        "- 输昵称即可登录，任务与成员状态在局域网内多端同步；发布任务可关联表格或文档，点标签直达",
+        "- 只有发布者能点「完成」、也只能由发布者删除，服务端对越权请求返回 403；完成后统一显示「某某 已完成」且不可重开",
+        "- 界面不暴露服务器日志，历史面板只显示操作人、操作类型与时间",
+        "## 怎么跑起来",
+        "- 只需 Python 3（麒麟 V10 自带 3.8 即可），无需 pip 安装任何东西",
+        "- `./start.sh` 或 `python3 server.py`，控制台打印内网地址，其他电脑浏览器打开即可",
+        "- 默认端口 8787，可用环境变量改；后台每 30 分钟自动把数据库备份到 `data/backup/`"
+      ]
+    }
+  ]
+}

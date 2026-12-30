@@ -28,6 +28,36 @@ DIST = HERE / 'dist'
 GH_NAME = 'YangYuT1127'
 GH_EMAIL = '169978659+YangYuT1127@users.noreply.github.com'
 
+# 按钮长什么样、放在哪：不同页面风格不同，用变体区分
+VARIANTS = {
+    # 默认：页脚一条安静的描边胶囊，深浅色页面都不突兀
+    'neutral': {'slot': '', 'css': ''},
+
+    # 深色工具界面里要醒目：实心暖金胶囊 + 一点外发光
+    'accent': {'slot': 'yyb-slot-accent', 'css': '''
+.yyb-slot-accent{justify-content:center;padding:0;margin-top:13px}
+.yyb-slot-accent .yyb-entry{opacity:1;border:0;background:#FFC65C;color:#151C2C;
+  font-weight:700;font-size:13.5px;letter-spacing:.14em;padding:9px 19px;border-radius:999px;
+  box-shadow:0 10px 26px -12px rgba(255,198,92,.85),0 0 0 1px rgba(255,198,92,.5);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,background .25s ease}
+.yyb-slot-accent .yyb-entry:hover{background:#FFD98E;transform:translateY(-1px);
+  box-shadow:0 14px 32px -14px rgba(255,198,92,1),0 0 0 1px rgba(255,198,92,.7)}
+'''},
+
+    # 蓝色导航条右侧，和站名两端对齐：白色描边胶囊
+    'nav': {'slot': 'yyb-slot-nav', 'css': '''
+.yyb-slot-nav{display:inline-flex;padding:0;margin-left:auto;flex:none}
+.yyb-slot-nav .yyb-entry{opacity:1;border:1px solid rgba(255,255,255,.6);color:#fff;
+  font-size:14px;line-height:1;padding:9px 15px;border-radius:8px;background:rgba(255,255,255,.10);
+  transition:background .25s ease,border-color .25s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.yyb-slot-nav .yyb-entry:hover{background:rgba(255,255,255,.22);border-color:#fff;transform:translateY(-1px)}
+/* 手机上导航条变成竖排，按钮改成钉在导航条右上角，不额外占一行 */
+@media (max-width:767px){nav{position:relative}
+  .yyb-slot-nav{position:absolute;right:12px;bottom:15px;margin:0}
+  .yyb-slot-nav .yyb-entry{padding:7px 12px;font-size:12.5px}}
+'''},
+}
+
 START = '<!-- YY-ABOUT:START'
 END = '<!-- YY-ABOUT:END -->'
 
@@ -82,6 +112,23 @@ def strip_block(html):
         return html
     rest = html[j + len(END):].lstrip('\n')
     return html[:i].rstrip('\n') + '\n' + rest
+
+
+def make_snippet(tpl, blog_src, variant='neutral', mount=None):
+    v = VARIANTS.get(variant, VARIANTS['neutral'])
+    out = (tpl.replace('__BLOG_SRC__', blog_src)
+              .replace('__MOUNT__', json.dumps(mount) if mount else 'null')
+              .replace('__SLOT_MOD__', v['slot'])
+              .replace('__EXTRA_CSS__', v['css']))
+    return out
+
+
+def strip_extras(html, patterns):
+    """删掉页面里旧的作者信息（正则逐条替换）"""
+    for item in patterns:
+        flags = re.S if 's' in item.get('flags', '') else 0
+        html = re.sub(item['pattern'], '', html, flags=flags)
+    return html
 
 
 def main():
@@ -142,8 +189,18 @@ def main():
                     rows.append((name, '缺页面 ' + page, ''))
                     continue
                 html = p.read_text()
+                if remove:
+                    new = strip_block(html)
+                    if new != html:
+                        if push:
+                            p.write_text(new)
+                        changed.append(page)
+                    continue
+                # 先清掉页面里旧的作者信息，再按变体/位置生成片段
+                html = strip_extras(html, t.get('strip', []))
                 blog_rel = str(pathlib.PurePosixPath(blog_dir) / blog)
-                block = snippet.replace('__BLOG_SRC__', rel_src(page, blog_rel, root))
+                block = make_snippet(snippet, rel_src(page, blog_rel, root),
+                                     t.get('variant', 'neutral'), t.get('mount'))
                 new, how = inject_block(html, block)
                 if new is None:
                     rows.append((name, page + ' 里找不到 </body>', ''))

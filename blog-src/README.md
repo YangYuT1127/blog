@@ -75,8 +75,19 @@ bash blog-src/sync.sh --push      # 博客 + 每个项目的「关于作者」�
 
 ```json
 {"repo": "YangYuT1127/media-compressor", "mode": "inject",
- "pages": ["app/static/index.html"], "blog_dir": "app/static"}
+ "pages": ["app/static/index.html"], "blog_dir": "app/static",
+ "variant": "accent",
+ "mount": {"sel": "h1", "mode": "after"},
+ "strip": ["<div class=\"credit\">.*?</div>", "\\.credit\\s*\\{[^}]*\\}"]}
 ```
+
+按钮长什么样、放哪儿、要不要顺手删掉页面里旧的作者信息，全在这三个字段里，不用逐页手改：
+
+| 字段 | 作用 |
+| --- | --- |
+| `variant` | `neutral` 素色描边 / `accent` 实心暖金、带外发光 / `nav` 蓝条白描边小胶囊（手机端自动钉到导航右上） |
+| `mount` | `{sel, mode}`：脚本运行时用 `document.querySelector(sel)` 把按钮搬到页面自己的位置，`mode` 为 `append`（塞进该元素内部末尾）或 `after`（插到该元素后面）；找不到就留在页尾兜底 |
+| `strip` | 正则数组，注入前先删掉页面里原有的作者信息（压缩工厂的黄色 `.credit` 行、刷题系统页脚的制作者行等） |
 
 | mode | 做什么 |
 | --- | --- |
@@ -91,9 +102,9 @@ bash blog-src/sync.sh --push      # 博客 + 每个项目的「关于作者」�
 - **撤回**：`python3 sync_projects.py --only=仓库名 --remove --push` 能把注入的段和博客文件整体摘干净（实测移除→重新注入与原文件逐字节一致）。
 - 只有 `snippet.html` 是注入源，它和 `dist/关于作者-片段.html` 内容一致，**改样式只改 `snippet.html`**。
 - 注入的按钮用的是 `color: inherit` + `1px currentColor` 描边，深色 / 浅色页面都不突兀；弹层是深色磨砂，统一观感。
-- 已接：`lan-collab`（自带弹层）、`media-compressor`（压缩工厂 Web UI 底部）、`exam-system`（5 个页面底部）；`weather-push` 无网页跳过。
+- 已接：`lan-collab`（自带弹层）、`media-compressor`（「压缩工厂」大标题正下方的金色胶囊，原黄色制作者行已删）、`exam-system`（5 个页面蓝色导航条最右侧，与站名两端对齐；手机端钉在汉堡菜单同一行右侧，原页脚制作者行已删）；`weather-push` 无网页跳过。
 
-> 注：`exam-system` 是二改自 @钟子序 的开源项目（页脚有原作者署名），给它加个人「关于作者」入口可能会让人误以为是原作者页。若不想要，跑 `python3 sync_projects.py --only=exam-system --remove --push` 即可摘掉。
+> 注：`exam-system` 是二改自 @钟子序 的开源项目。原页脚的「制作者」行已按需求删掉，若要连「关于作者」入口一起摘掉，跑 `python3 sync_projects.py --only=exam-system --remove --push`。
 
 ## 图片压缩参数（离线版）
 

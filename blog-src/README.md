@@ -4,11 +4,15 @@
 
 ```
 blog-src/
-├── works.json      ← 唯一要改的地方：作品列表 / 壁纸池 / 头像·壁纸·二维码
-├── template.html   ← 站点骨架（页面文案、样式、3D 圆环逻辑都在这里，含三个标记位）
-├── media/          ← 本地原图（avatar / starry / qr / art1..art8）
-├── build.py        ← 生成 + 推送
-└── dist/           ← 生成物，别手改
+├── works.json        ← 作品 / 壁纸 / 头像·二维码（改这里）
+├── template.html     ← 站点骨架（文案、样式、3D 圆环，含三个标记位）
+├── media/            ← 本地原图（avatar / starry / qr / art1..art8）
+├── snippet.html      ← 「关于作者」注入片段（所有项目共用这一份）
+├── projects.json     ← 哪些项目要接、接在哪一页
+├── build.py          ← 生成整站 + 推送博客仓库 / lan-collab
+├── sync_projects.py  ← 把「关于作者」逐个项目注入 + 推送
+├── sync.sh           ← 一句话入口：上面两个一起跑
+└── dist/             ← 生成物，别手改
 ```
 
 ## 一条命令同步

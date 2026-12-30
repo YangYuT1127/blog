@@ -51,10 +51,25 @@ VARIANTS = {
   font-size:14px;line-height:1;padding:9px 15px;border-radius:8px;background:rgba(255,255,255,.10);
   transition:background .25s ease,border-color .25s ease,transform .35s cubic-bezier(.16,1,.3,1)}
 .yyb-slot-nav .yyb-entry:hover{background:rgba(255,255,255,.22);border-color:#fff;transform:translateY(-1px)}
-/* 手机上导航条变成竖排，按钮改成钉在导航条右上角，不额外占一行 */
-@media (max-width:767px){nav{position:relative}
-  .yyb-slot-nav{position:absolute;right:12px;bottom:15px;margin:0}
-  .yyb-slot-nav .yyb-entry{padding:7px 12px;font-size:12.5px}}
+.yyb-navgroup{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.yyb-navgroup .yyb-slot-nav{margin-left:0}
+/* 手机上站点自己的样式会把导航竖排、按钮拉满宽：这里让按钮组单独一行靠右，且按钮保持自适应宽度 */
+@media (max-width:767px){
+  .yyb-navgroup{align-self:flex-end;flex-direction:row!important;align-items:center;gap:6px;margin:0}
+  .yyb-navgroup button{width:auto!important}
+  .yyb-navgroup .yyb-entry{padding:7px 11px;font-size:12.5px}
+  .yyb-navgroup #backToHome{padding:6px 9px;font-size:12px}}
+'''},
+
+    # 和页面自己的主按钮同色（默认蓝）：实心圆角按钮，视觉上像同一个按钮家族
+    'solid': {'slot': 'yyb-slot-solid', 'css': '''
+.yyb-slot-solid{justify-content:center;padding:0;margin-top:12px}
+.yyb-slot-solid .yyb-entry{opacity:1;border:0;background:__COLOR__;color:#fff;
+  font-weight:600;font-size:14px;letter-spacing:.06em;padding:10px 22px;border-radius:10px;
+  box-shadow:0 10px 24px -12px __COLOR__;
+  transition:transform .35s cubic-bezier(.16,1,.3,1),filter .25s ease,box-shadow .25s ease}
+.yyb-slot-solid .yyb-entry:hover{filter:brightness(1.14);transform:translateY(-1px);
+  box-shadow:0 14px 30px -14px __COLOR__}
 '''},
 }
 
@@ -114,12 +129,13 @@ def strip_block(html):
     return html[:i].rstrip('\n') + '\n' + rest
 
 
-def make_snippet(tpl, blog_src, variant='neutral', mount=None):
+def make_snippet(tpl, blog_src, variant='neutral', mount=None, move=None, color=None):
     v = VARIANTS.get(variant, VARIANTS['neutral'])
     out = (tpl.replace('__BLOG_SRC__', blog_src)
               .replace('__MOUNT__', json.dumps(mount) if mount else 'null')
+              .replace('__MOVE__', json.dumps(move) if move else 'null')
               .replace('__SLOT_MOD__', v['slot'])
-              .replace('__EXTRA_CSS__', v['css']))
+              .replace('__EXTRA_CSS__', v['css'].replace('__COLOR__', color or '#2563eb')))
     return out
 
 
@@ -200,7 +216,8 @@ def main():
                 html = strip_extras(html, t.get('strip', []))
                 blog_rel = str(pathlib.PurePosixPath(blog_dir) / blog)
                 block = make_snippet(snippet, rel_src(page, blog_rel, root),
-                                     t.get('variant', 'neutral'), t.get('mount'))
+                                     t.get('variant', 'neutral'), t.get('mount'),
+                                     t.get('move'), t.get('color'))
                 new, how = inject_block(html, block)
                 if new is None:
                     rows.append((name, page + ' 里找不到 </body>', ''))

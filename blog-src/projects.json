@@ -1,5 +1,5 @@
 {
-  "_说明": "每个 GitHub 项目怎么接「关于作者」。inject=注入片段（页面里 YY-ABOUT 标记之间原地替换）；blogfile=项目自带弹层，只刷新博客文件；skip=不动。",
+  "_说明": "每个 GitHub 项目怎么接「关于作者」。inject=注入片段（页面里 YY-ABOUT 标记之间原地替换）；blogfile=项目自带弹层，只刷新博客文件；skip=不动。variant 决定按钮长相，mount 决定按钮搬到页面哪个位置，strip 用来删掉页面里旧的作者信息。",
   "blog_file": "blog-offline.html",
   "targets": [
     {
@@ -11,14 +11,54 @@
     {
       "repo": "YangYuT1127/media-compressor",
       "mode": "inject",
-      "pages": ["app/static/index.html"],
-      "blog_dir": "app/static"
+      "pages": [
+        "app/static/index.html"
+      ],
+      "blog_dir": "app/static",
+      "variant": "solid",
+      "mount": {
+        "sel": "h1",
+        "mode": "after"
+      },
+      "strip": [
+        {
+          "pattern": "<div class=\"credit\">.*?</div>\\s*",
+          "flags": "s"
+        },
+        {
+          "pattern": "\\.credit\\{[^}]*\\}\\s*",
+          "flags": ""
+        }
+      ],
+      "note": "按钮放在大标题「压缩工厂」下面，用页面主按钮同款蓝色（#2563eb）；同时删掉原来那行黄色的制作者/联系方式",
+      "color": "#2563eb"
     },
     {
       "repo": "YangYuT1127/exam-system",
       "mode": "inject",
-      "pages": ["index.html", "learning.html", "random.html", "exam.html", "manage.html"],
-      "blog_dir": "."
+      "pages": [
+        "index.html",
+        "learning.html",
+        "random.html",
+        "exam.html",
+        "manage.html"
+      ],
+      "blog_dir": ".",
+      "variant": "nav",
+      "mount": {
+        "sel": "nav .container",
+        "mode": "append"
+      },
+      "strip": [
+        {
+          "pattern": "<div class=\"flex flex-col md:flex-row justify-center items-center gap-4 text-sm\">.*?</div>\\s*",
+          "flags": "s"
+        }
+      ],
+      "note": "按钮挂在蓝色导航条最右侧，与站名两端对齐；页面原有的「返回首页」被搬到它左边并成一组；删掉页脚里的制作者/联系方式一行",
+      "move": [
+        "nav #backToHome"
+      ]
     },
     {
       "repo": "YangYuT1127/weather-push",

@@ -85,8 +85,10 @@ bash blog-src/sync.sh --push      # 博客 + 每个项目的「关于作者」�
 
 | 字段 | 作用 |
 | --- | --- |
-| `variant` | `neutral` 素色描边 / `accent` 实心暖金、带外发光 / `nav` 蓝条白描边小胶囊（手机端自动钉到导航右上） |
+| `variant` | `neutral` 素色描边 / `accent` 实心暖金带发光 / `solid` 和页面主按钮同色的实心圆角（配 `color` 指定颜色） / `nav` 蓝条白描边小胶囊 |
+| `color` | 只给 `solid` 用，例如 `#2563eb`：按钮底色、悬停提亮与光晕都由它推导 |
 | `mount` | `{sel, mode}`：脚本运行时用 `document.querySelector(sel)` 把按钮搬到页面自己的位置，`mode` 为 `append`（塞进该元素内部末尾）或 `after`（插到该元素后面）；找不到就留在页尾兜底 |
+| `move` | 选择器数组：把页面原有的元素（如刷题系统导航条里的「返回首页」）搬到按钮**左边**并包进同一个 `.yyb-navgroup`，桌面靠右、手机单独一行靠右 |
 | `strip` | 正则数组，注入前先删掉页面里原有的作者信息（压缩工厂的黄色 `.credit` 行、刷题系统页脚的制作者行等） |
 
 | mode | 做什么 |
@@ -102,7 +104,7 @@ bash blog-src/sync.sh --push      # 博客 + 每个项目的「关于作者」�
 - **撤回**：`python3 sync_projects.py --only=仓库名 --remove --push` 能把注入的段和博客文件整体摘干净（实测移除→重新注入与原文件逐字节一致）。
 - 只有 `snippet.html` 是注入源，它和 `dist/关于作者-片段.html` 内容一致，**改样式只改 `snippet.html`**。
 - 注入的按钮用的是 `color: inherit` + `1px currentColor` 描边，深色 / 浅色页面都不突兀；弹层是深色磨砂，统一观感。
-- 已接：`lan-collab`（自带弹层）、`media-compressor`（「压缩工厂」大标题正下方的金色胶囊，原黄色制作者行已删）、`exam-system`（5 个页面蓝色导航条最右侧，与站名两端对齐；手机端钉在汉堡菜单同一行右侧，原页脚制作者行已删）；`weather-push` 无网页跳过。
+- 已接：`lan-collab`（自带弹层）、`media-compressor`（「压缩工厂」大标题正下方，与「开始压缩」同款蓝色 `#2563eb` 实心按钮，原黄色制作者行已删）、`exam-system`（5 个页面蓝色导航条最右侧，与站名两端对齐；导航条里原有的「返回首页」被搬到按钮左边成一组；页脚制作者行已删）；`weather-push` 无网页跳过。
 
 > 注：`exam-system` 是二改自 @钟子序 的开源项目。原页脚的「制作者」行已按需求删掉，若要连「关于作者」入口一起摘掉，跑 `python3 sync_projects.py --only=exam-system --remove --push`。
 
